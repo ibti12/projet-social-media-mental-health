@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset : Impact des Réseaux Sociaux sur la Santé Mentale</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-top: 1rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+        }
+
+        .section h2 {
+            color: var(--secondary);
+            font-size: 2.4rem;
+            border-bottom: 5px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 2rem auto;
+            color: var(--gray);
+        }
+
+        .columns-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .columns-list li {
+            background: var(--light);
+            margin: 1.5rem 0;
+            padding: 1.8rem;
+            border-radius: 12px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .columns-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .columns-list li strong {
+            color: var(--primary);
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .list li {
+            background: var(--light);
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .list li strong {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .risk-list li {
+            border-left-color: var(--accent);
+        }
+
+        .risk-list li strong {
+            color: var(--accent);
+        }
+
+        .data-table-wrapper {
+            background: #f1f3f5;
+            border-radius: 16px;
+            padding: 2rem;
+            overflow-x: auto;
+            box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th:first-child {
+            border-radius: 12px 0 0 12px;
+        }
+
+        th:last-child {
+            border-radius: 0 12px 12px 0;
+        }
+
+        td {
+            padding: 1rem 0.8rem;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            background: white;
+        }
+
+        tr:hover td {
+            background: #ebf3fd;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin: 3rem 0;
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--secondary);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.3rem;
+            }
+
+            .section {
+                padding: 2rem;
+            }
+
+            th,
+            td {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Dataset : Impact des Réseaux Sociaux sur la Santé Mentale</h1>
+        <p class="subtitle">Description générale, explication de chaque colonne, données d’exemple (5 entrées), besoins,
+            fonctionnalités, importance et risques</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Description générale du dataset -->
+        <div class="section">
+            <h2> Description Générale du Dataset</h2>
+            <p class="intro-text">
+                Ce dataset recueille des informations quotidiennes sur l’utilisation des réseaux sociaux et leur impact
+                sur la santé mentale et physique des utilisateurs.
+                Il contient 5 entrées (échantillon illustratif) représentant 5 personnes différentes. Chaque ligne
+                enregistre des mesures précises sur le temps passé en ligne, les interactions sociales, le sommeil,
+                l’activité physique et l’état émotionnel.
+                Objectif principal : analyser les corrélations entre l’usage intensif des réseaux sociaux et la
+                dégradation du bien-être (stress, anxiété, sommeil réduit).
+            </p>
+        </div>
+
+        <!-- Explication détaillée de chaque colonne -->
+        <div class="section">
+            <h2> Explication de Chaque Colonne</h2>
+            <ul class="columns-list">
+                <li><strong>person_name</strong>Nom complet de l’utilisateur. Permet d’identifier et de suivre chaque
+                    individu individuellement.</li>
+                <li><strong>age</strong>Âge de l’utilisateur (en années). Utile pour comparer l’impact selon les
+                    tranches d’âge.</li>
+                <li><strong>date</strong>Date de naissance ou date de référence (format MM/JJ/AAAA). Sert à calculer
+                    l’âge exact ou à contextualiser les données.</li>
+                <li><strong>gender</strong>Genre de l’utilisateur (Female, Male, etc.). Permet d’analyser les
+                    différences d’impact entre genres.</li>
+                <li><strong>platform</strong>Plateforme principale utilisée (Snapchat, Instagram…). Identifie les effets
+                    spécifiques à chaque réseau social.</li>
+                <li><strong>daily_screen_time_min</strong>Temps total passé devant un écran par jour (en minutes).
+                    Mesure l’exposition globale aux écrans.</li>
+                <li><strong>social_media_time_min</strong>Temps passé spécifiquement sur les réseaux sociaux (en
+                    minutes). Indicateur clé d’addiction potentielle.</li>
+                <li><strong>negative_interactions_count</strong>Nombre d’interactions négatives (harcèlement, conflits).
+                    Facteur direct de stress et d’anxiété.</li>
+                <li><strong>positive_interactions_count</strong>Nombre d’interactions positives (likes, encouragements).
+                    Mesure les bénéfices sociaux des RS.</li>
+                <li><strong>sleep_hours</strong>Durée de sommeil par nuit (en heures). Souvent réduite par un usage
+                    tardif des réseaux sociaux.</li>
+                <li><strong>physical_activity_min</strong>Temps d’activité physique par jour (en minutes). Indique si
+                    les RS favorisent la sédentarité.</li>
+                <li><strong>anxiety_level</strong>Niveau d’anxiété (échelle de 1 à 10). Reflète l’impact psychologique
+                    des contenus ou interactions.</li>
+                <li><strong>stress_level</strong>Niveau de stress (échelle de 1 à 10). Indicateur principal de l’effet
+                    négatif sur la santé mentale.</li>
+                <li><strong>mood_level</strong>Niveau d’humeur (échelle de 1 à 10). Mesure le bien-être émotionnel
+                    quotidien.</li>
+                <li><strong>mental_state</strong>État mental global (ex. : Stressed, Calm). Synthèse qualitative pour
+                    alertes rapides.</li>
+                <li><strong>event_time</strong>Horodatage exact de l’enregistrement. Permet des analyses temporelles
+                    précises.</li>
+            </ul>
+        </div>
+
+        <!-- Tableau des 5 entrées (toutes les colonnes) -->
+        <div class="section">
+            <h2> Données d’Exemple (5 entrées)</h2>
+            <div class="data-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nom</th>
+                            <th>Âge</th>
+                            <th>Date naissance</th>
+                            <th>Genre</th>
+                            <th>Plateforme</th>
+                            <th>Temps écran (min)</th>
+                            <th>Temps RS (min)</th>
+                            <th>Int. négatives</th>
+                            <th>Int. positives</th>
+                            <th>Sommeil (h)</th>
+                            <th>Activité (min)</th>
+                            <th>Anxiété (/10)</th>
+                            <th>Stress (/10)</th>
+                            <th>Humeur (/10)</th>
+                            <th>État mental</th>
+                            <th>Horodatage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Reyansh Gupta</td>
+                            <td>22</td>
+                            <td>10/30/2025</td>
+                            <td>Female</td>
+                            <td>Snapchat</td>
+                            <td>509</td>
+                            <td>280</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>6.5</td>
+                            <td>9</td>
+                            <td>3</td>
+                            <td>8</td>
+                            <td>5</td>
+                            <td><span class="badge">Stressed</span></td>
+                            <td>2025-12-23 10:41:19</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Aditi Patel</td>
+                            <td>27</td>
+                            <td>10/19/2025</td>
+                            <td>Male</td>
+                            <td>Snapchat</td>
+                            <td>376</td>
+                            <td>207</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>7.1</td>
+                            <td>22</td>
+                            <td>3</td>
+                            <td>7</td>
+                            <td>6</td>
+                            <td><span class="badge">Stressed</span></td>
+                            <td>2025-12-23 10:41:19</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Krishna Shetty</td>
+                            <td>43</td>
+                            <td>10/8/2025</td>
+                            <td>Female</td>
+                            <td>Snapchat</td>
+                            <td>243</td>
+                            <td>134</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>7.8</td>
+                            <td>36</td>
+                            <td>2</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td><span class="badge">Stressed</span></td>
+                            <td>2025-12-23 10:41:19</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Vivaan Patil</td>
+                            <td>50</td>
+                            <td>9/27/2025</td>
+                            <td>Female</td>
+                            <td>Snapchat</td>
+                            <td>170</td>
+                            <td>94</td>
+                            <td>0</td>
+                            <td>1</td>
+                            <td>8.2</td>
+                            <td>43</td>
+                            <td>2</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td><span class="badge">Stressed</span></td>
+                            <td>2025-12-23 10:41:19</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Isha Verma</td>
+                            <td>45</td>
+                            <td>9/22/2025</td>
+                            <td>Female</td>
+                            <td>Instagram</td>
+                            <td>274</td>
+                            <td>137</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>7.6</td>
+                            <td>33</td>
+                            <td>2</td>
+                            <td>6</td>
+                            <td>6</td>
+                            <td><span class="badge">Stressed</span></td>
+                            <td>2025-12-23 10:41:19</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Alerte -->
+        <div class="highlight">
+            Observation alarmante : 100 % des utilisateurs de cet échantillon sont en état « Stressed »<br>
+            Même avec des niveaux d’usage très variés, l’impact négatif sur la santé mentale est présent chez tous.
+        </div>
+
+        <!-- Besoins -->
+        <div class="section">
+            <h2> Besoins de cette Base de Données</h2>
+            <ul class="list">
+                <li><strong>Collecte régulière</strong> de données sur l’usage quotidien des réseaux sociaux (temps
+                    passé, interactions).</li>
+                <li><strong>Suivi précis</strong> des indicateurs de bien-être : sommeil, activité physique, anxiété,
+                    stress et humeur.</li>
+                <li><strong>Analyse des corrélations</strong> entre temps en ligne et dégradation de la santé mentale.
+                </li>
+                <li><strong>Détection précoce des risques</strong> individuels.</li>
+                <li><strong>Support à la recherche scientifique</strong> sur l’impact des plateformes.</li>
+            </ul>
+        </div>
+
+        <!-- Fonctionnalités -->
+        <div class="section">
+            <h2> Fonctionnalités Recommandées</h2>
+            <ul class="list">
+                <li><strong>Saisie intuitive</strong> (formulaire ou API automatique).</li>
+                <li><strong>Visualisations graphiques</strong> : courbes, corrélations, tendances.</li>
+                <li><strong>Tableau de bord personnalisé</strong> : moyennes, alertes, résumés.</li>
+                <li><strong>Filtres avancés</strong> et alertes intelligentes.</li>
+                <li><strong>Analyses statistiques automatiques</strong>.</li>
+                <li><strong>Export PDF/CSV</strong> </li>
+            </ul>
+        </div>
+
+        <!-- Importance -->
+
+        <div class="section">
+            <h2> Importance de ce Dataset & Comment l’IA peut aider</h2>
+            <ul class="list">
+                <li><strong>Quantifier un problème mondial</strong> touchant des milliards d’utilisateurs.<br>
+                    <strong>→ Rôle de l’IA :</strong> Analyser automatiquement des millions d’entrées pour produire des
+                    statistiques globales et des rapports en temps réel.
+                </li>
+                <li><strong>Prévention précoce</strong> du burnout numérique.<br>
+                    <strong>→ Rôle de l’IA :</strong> Modèles prédictifs (ex. Random Forest, LSTM) pour détecter les
+                    signes avant-coureurs de stress et envoyer des alertes personnalisées.
+                </li>
+                <li><strong>Orientation des politiques</strong> et régulations.<br>
+                    <strong>→ Rôle de l’IA :</strong> Simulations et scénarios « what-if » pour évaluer l’impact de
+                    limites de temps d’écran ou de filtres anti-harcèlement.
+                </li>
+                <li><strong>Sensibilisation</strong> avec données concrètes.<br>
+                    <strong>→ Rôle de l’IA :</strong> Génération automatique de visualisations, infographies et rapports
+                    accessibles pour campagnes publiques.
+                </li>
+                <li><strong>Innovation</strong> dans le bien-être numérique.<br>
+                    <strong>→ Rôle de l’IA :</strong> Développement d’applications intelligentes qui recommandent des
+                    pauses, des exercices ou du contenu positif en fonction des données de l’utilisateur.
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Risques -->
+        <div class="section">
+            <h2> Risques Identifiés</h2>
+            <ul class="list risk-list">
+                <li><strong>Addiction chez les jeunes</strong> : haut temps d’écran → stress maximal et sommeil réduit.
+                </li>
+                <li><strong>Sommeil insuffisant</strong> chez les gros utilisateurs.</li>
+                <li><strong>Interactions négatives</strong> récurrentes → cyberharcèlement.</li>
+                <li><strong>Inactivité physique</strong> liée à l’usage intensif.</li>
+                <li><strong>Stress généralisé</strong> même à usage modéré.</li>
+                <li><strong>Effet Snapchat dominant</strong> dans cet échantillon.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        Dataset analysé • Explication complète des colonnes, besoins, fonctionnalités, importance & risques • Décembre
+        2025
+    </footer>
+</body>
+
+</html>
